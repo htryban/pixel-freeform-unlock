@@ -129,6 +129,15 @@ Copyright (C) 2026 Henry Tryban
 
 Pixel Freeform Unlock is free software: you can redistribute it and/or modify
 it under the terms of the [GNU General Public License, version 3](LICENSE).
+Anyone who shares this module or a version of it must share its full source
+under the same license.
 
 `app/libxposed-api` is from [libxposed](https://github.com/libxposed/api), under
 the Apache License 2.0. It keeps its own license file.
+
+### Name
+
+The license covers the code, not the Pixel Freeform Unlock name or its module
+ID. Use them only to refer to this module or in unmodified builds of it. If you
+publish a modified version, give it a different name and module ID so it isn't
+mistaken for this one.
