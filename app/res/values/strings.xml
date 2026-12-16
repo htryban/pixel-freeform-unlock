@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="description">Enables floating app bubbles on the Pixel Tablet alongside desktop windowing</string>
+    <string name="tile_windows">Tile windows</string>
+    <string name="rotate_windows">Rotate windows</string>
 </resources>

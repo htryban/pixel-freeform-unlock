@@ -49,5 +49,8 @@ public class Hook extends XposedModule {
         } catch (Throwable t) {
             log(Log.WARN, TAG, "areAppBubblesSupported hook not installed in " + processName, t);
         }
+        if (SYSTEMUI.equals(processName)) {
+            TilerHook.install(this, cl);
+        }
     }
 }

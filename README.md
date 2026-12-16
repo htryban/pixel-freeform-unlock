@@ -31,6 +31,38 @@ dragging the app handle into a bubble. Both also need the read-only flag
 `enable_bubble_to_fullscreen`, which is off, so that code is compiled out of
 SystemUI and a hook can't bring it back.
 
+## Tile windows side by side
+
+The app adds two Quick Settings tiles. Edit Quick Settings, then drag
+**Tile windows** and **Rotate windows** into the panel.
+
+- **Tile windows:** puts up to three windows in equal columns across the
+  screen, with no gaps, above the taskbar. With two or more freeform windows
+  open, the top three are tiled and keep their left-to-right order. With fewer,
+  the most recent apps are moved into the desktop first, newest on the left.
+  With fewer than two apps, a toast says to open more. The window that was on
+  top keeps focus.
+- **Rotate windows:** shifts the tiled windows one column to the right, and the
+  last one wraps to the left. It needs two or three visible freeform windows.
+  The window on top keeps focus.
+
+Tiled apps stay in desktop mode; use a window's maximize button or app handle
+to take one back to fullscreen.
+
+The tiling logic is hot-reloaded. Each tap runs the code from the currently
+installed app, so `pm install -r` changes the behavior without restarting
+System UI. The hook that receives the taps only loads at System UI start, so
+restart System UI (or reboot) once after first installing v1.1.
+
+Test from a root shell. Root passes the permission check:
+
+```sh
+am broadcast -a com.trydent.pixelfreeform.action.TILE_WINDOWS -p com.android.systemui
+am broadcast -a com.trydent.pixelfreeform.action.ROTATE_WINDOWS -p com.android.systemui --ei direction -1
+```
+
+Results are logged under the `PixelFreeform` logcat tag.
+
 ## Config
 
 `/data/adb/pixel_freeform_unlock.conf` is created on install with defaults and
@@ -51,7 +83,7 @@ config.
 
 ## Install
 
-Flash `pixel-freeform-unlock-v1.0.zip` from the KernelSU or Magisk manager.
+Flash `pixel-freeform-unlock-v1.1.zip` from the KernelSU or Magisk manager.
 Enable **Pixel Freeform Unlock** in LSPosed (scope: System UI and Pixel
 Launcher), then reboot.
 
@@ -87,7 +119,9 @@ provides them at runtime.
 - Only one bubble can be expanded at a time.
 - Tested on a Pixel Tablet, Android 17 (CP3A.261005.002.A1): Bubble from the
   home screen and taskbar, a bubble over a split pair, two bubbles at once, and
-  six desktop windows visible with MAX_WINDOWS=8.
+  six desktop windows visible with MAX_WINDOWS=8. v1.1: Tile from fullscreen
+  apps, Tile of scrambled desktop windows, Tile of two windows (halves), and
+  Rotate in both directions, from the Quick Settings tiles and root broadcasts.
 
 ## License
 

@@ -1,8 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.trydent.pixelfreeform"
-    android:versionCode="1"
-    android:versionName="1.0">
+    android:versionCode="2"
+    android:versionName="1.1">
     <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="36" />
-    <application android:label="Pixel Freeform Unlock" android:description="@string/description" android:hasCode="true" />
+    <permission
+        android:name="com.trydent.pixelfreeform.permission.ARRANGE_WINDOWS"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="com.trydent.pixelfreeform.permission.ARRANGE_WINDOWS" />
+    <application android:label="Pixel Freeform Unlock" android:description="@string/description" android:hasCode="true">
+        <service
+            android:name=".TileWindowsService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_windows"
+            android:label="@string/tile_windows"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".RotateWindowsService"
+            android:exported="true"
+            android:icon="@drawable/ic_rotate_windows"
+            android:label="@string/rotate_windows"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+    </application>
 </manifest>
