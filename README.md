@@ -1,0 +1,100 @@
+# Pixel Freeform Unlock
+
+A KernelSU / Magisk module with an LSPosed hook app that brings floating app
+**bubbles** back to the Pixel Tablet while desktop windowing is available. It
+also raises the desktop window limit and turns on freeform for every app.
+
+## Why bubbles are missing
+
+AOSP's `BubbleFeatureConfigImpl.areAppBubblesSupported()` returns false on any
+display that supports desktop windowing (flag
+`disable_bubble_anything_desktop_windowing`). That one check hides the
+**Bubble** entry in the launcher and taskbar long-press menus, hides the
+floating button in the app-handle pill, disables drag-to-bubble, and stops
+SystemUI from creating the bubble root task. The hook app (**Pixel Freeform
+Unlock**) makes it return true in System UI and the Pixel Launcher.
+
+## Using it
+
+- **Bubble from an icon:** long-press an app icon in the taskbar, on the home
+  screen or in All apps, then tap **Bubble**. The app opens as a floating
+  window over whatever is on screen, including a split-screen pair, so three
+  apps are visible at once. Collapse it with Back; it stays in the bubble bar
+  at the bottom right. Several apps can be bubbled; one is expanded at a time.
+- **Drag to the corner:** the taskbar's own tip says to drag an app icon to the
+  corner to make it float (not tested yet).
+- **Desktop windowing:** tap the app handle, then **Desktop**. Up to
+  `MAX_WINDOWS` windows can be visible at once (stock is 4).
+
+Not available on this build: the floating button in the app-handle menu and
+dragging the app handle into a bubble. Both also need the read-only flag
+`enable_bubble_to_fullscreen`, which is off, so that code is compiled out of
+SystemUI and a hook can't bring it back.
+
+## Config
+
+`/data/adb/pixel_freeform_unlock.conf` is created on install with defaults and
+never overwritten:
+
+```sh
+MAX_WINDOWS=8                 # visible desktop windows; 0 or empty = stock
+FORCE_RESIZABLE=1             # Settings.Global force_resizable_activities
+NON_RESIZABLE_MULTIWINDOW=1   # Settings.Global enable_non_resizable_multi_window
+```
+
+`MAX_WINDOWS` is set with `resetprop persist.wm.debug.desktop_max_task_limit`
+early in boot, as an in-memory property, so it disappears when the module is
+removed. For the two settings, setting a value to 0 puts the original back. The
+originals are saved in `/data/adb/pixel_freeform_unlock.orig`. The action
+button re-applies the settings and shows the status. Reboot after changing the
+config.
+
+## Install
+
+Flash `pixel-freeform-unlock-v1.0.zip` from the KernelSU or Magisk manager.
+Enable **Pixel Freeform Unlock** in LSPosed (scope: System UI and Pixel
+Launcher), then reboot.
+
+## Uninstall
+
+Removing the module restores the two settings to their saved originals and
+uninstalls the hook app. The config file is left in place.
+
+## Build
+
+No Gradle. You need JDK 17+, `aapt` (v1), `d8` (from `r8.jar`), `zipalign`,
+`apksigner`, `zip`, and a platform `android.jar` (API 34+):
+
+```sh
+./build.sh
+```
+
+`ANDROID_JAR`, `AAPT_JAR`, `D8_JAR` and `KEYSTORE` override the defaults (see
+the top of `build.sh`). `AAPT_JAR` should be an older `android.jar` (Android 11,
+API 30, here), since aapt v1 can't read newer resource tables. The APK is signed with
+`~/.android/pixelfreeform.jks`, created on the first build. Keep that key,
+because updates must use the same one.
+
+The libxposed API sources under `app/libxposed-api` are compile-only. LSPosed
+provides them at runtime.
+
+## Caveats
+
+- Restarting System UI (needed once after enabling the hook, unless you reboot)
+  locks the tablet.
+- Google turns app bubbles off on desktop-capable tablets on purpose, so expect
+  rough edges.
+- Only one bubble can be expanded at a time.
+- Tested on a Pixel Tablet, Android 17 (CP3A.261005.002.A1): Bubble from the
+  home screen and taskbar, a bubble over a split pair, two bubbles at once, and
+  six desktop windows visible with MAX_WINDOWS=8.
+
+## License
+
+Copyright (C) 2026 Henry Tryban
+
+Pixel Freeform Unlock is free software: you can redistribute it and/or modify
+it under the terms of the [GNU General Public License, version 3](LICENSE).
+
+`app/libxposed-api` is from [libxposed](https://github.com/libxposed/api), under
+the Apache License 2.0. It keeps its own license file.
