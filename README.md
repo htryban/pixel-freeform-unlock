@@ -21,8 +21,12 @@ Unlock**) makes it return true in System UI and the Pixel Launcher.
   window over whatever is on screen, including a split-screen pair, so three
   apps are visible at once. Collapse it with Back; it stays in the bubble bar
   at the bottom right. Several apps can be bubbled; one is expanded at a time.
-- **Drag to the corner:** the taskbar's own tip says to drag an app icon to the
-  corner to make it float (not tested yet).
+- **Drag and hold to float (v1.2):** drag an app icon from the taskbar toward
+  the middle of the screen and hold it there for about half a second. A card
+  says "Release to open in a floating window"; let go and the app opens as a
+  bubble. Dragging to either side without holding still makes a split, as
+  before. This works for recent-app icons too (the stock drop needs a
+  shortcut or PendingIntent, which those icons don't carry).
 - **Desktop windowing:** tap the app handle, then **Desktop**. Up to
   `MAX_WINDOWS` windows can be visible at once (stock is 4).
 
@@ -63,6 +67,20 @@ am broadcast -a com.trydent.pixelfreeform.action.ROTATE_WINDOWS -p com.android.s
 
 Results are logged under the `PixelFreeform` logcat tag.
 
+## Floating window controls (v1.2)
+
+- **Pinned:** while a bubble is open, taps outside it go to the app behind,
+  and the bubble stays open. Collapse it with Back or its bubble-bar icon.
+- **Resize:** drag the arc at the bubble's top corner (the one facing the
+  middle of the screen). An outline shows the new size; release to apply. The
+  size is saved per app and used the next time it opens. Double-tap the arc to
+  reset to the default size. Minimum 240 dp.
+- The shell drops the TaskView's own bounds updates while the launcher hasn't
+  confirmed the bubble bar position, which never happens for bubbles opened
+  from SystemUI. The module pushes the bounds itself after a resize or expand.
+
+Like tiling, the floating-window code is hot-reloaded from the installed app.
+
 ## Config
 
 `/data/adb/pixel_freeform_unlock.conf` is created on install with defaults and
@@ -83,7 +101,7 @@ config.
 
 ## Install
 
-Flash `pixel-freeform-unlock-v1.1.zip` from the KernelSU or Magisk manager.
+Flash `pixel-freeform-unlock-v1.2.zip` from the KernelSU or Magisk manager.
 Enable **Pixel Freeform Unlock** in LSPosed (scope: System UI and Pixel
 Launcher), then reboot.
 
@@ -122,6 +140,10 @@ provides them at runtime.
   six desktop windows visible with MAX_WINDOWS=8. v1.1: Tile from fullscreen
   apps, Tile of scrambled desktop windows, Tile of two windows (halves), and
   Rotate in both directions, from the Quick Settings tiles and root broadcasts.
+  v1.2: drag-and-hold of a recent-app taskbar icon, pass-through taps, resize,
+  saved size on re-expand and on a new bubble, double-tap reset, dismiss from
+  the bubble menu, and split drop to a side. Not yet tested: pinned taskbar
+  icons and the stock corner drop.
 
 ## License
 

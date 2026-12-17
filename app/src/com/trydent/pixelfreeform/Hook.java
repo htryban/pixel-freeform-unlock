@@ -51,6 +51,7 @@ public class Hook extends XposedModule {
         }
         if (SYSTEMUI.equals(processName)) {
             TilerHook.install(this, cl);
+            FloatHook.install(this, cl);
         }
     }
 }

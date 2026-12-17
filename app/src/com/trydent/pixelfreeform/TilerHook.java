@@ -9,12 +9,10 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import android.util.Log;
 
-import java.io.File;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-import dalvik.system.PathClassLoader;
 import io.github.libxposed.api.XposedInterface;
 
 /** SystemUI side: receives the tile broadcasts and runs the current installed Tiler. */
@@ -24,9 +22,6 @@ final class TilerHook {
 
     private static volatile Object shellController;
     private static volatile boolean registered;
-    private static String cachedPath;
-    private static long cachedModified;
-    private static ClassLoader cachedLoader;
 
     private TilerHook() {}
 
@@ -126,7 +121,7 @@ final class TilerHook {
         Object sc = shellController;
         Method m;
         try {
-            m = currentLoader(ctx).loadClass(TILER).getMethod("perform",
+            m = HotLoader.method(ctx, TILER, "perform",
                     Context.class, Object.class, String.class, Bundle.class);
         } catch (Throwable t) {
             Log.w(Shared.TAG, "tiler: dynamic load failed, using module classes", t);
@@ -135,17 +130,6 @@ final class TilerHook {
         // Only a failed load falls back; a failed run must not tile twice.
         Log.i(Shared.TAG, "tiler: using installed APK loader");
         return (String) m.invoke(null, ctx, sc, action, extras);
-    }
-
-    private static synchronized ClassLoader currentLoader(Context ctx) throws Exception {
-        String path = ctx.getPackageManager().getApplicationInfo(Shared.PKG, 0).sourceDir;
-        long modified = new File(path).lastModified();
-        if (cachedLoader == null || !path.equals(cachedPath) || modified != cachedModified) {
-            cachedLoader = new PathClassLoader(path, Context.class.getClassLoader());
-            cachedPath = path;
-            cachedModified = modified;
-        }
-        return cachedLoader;
     }
 
     private static Field findField(Class<?> c, String name) throws NoSuchFieldException {
