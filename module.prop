@@ -3,4 +3,5 @@ name=Pixel Freeform Unlock
 version=v1.2
 versionCode=3
 author=trydent
+actionIcon=icon.png
 description=Floating app bubbles over any app (LSPosed) with drag-and-hold to float and resizable pinned bubbles, plus desktop-windowing tweaks: more windows, freeform for every app, and Quick Settings tiles to tile windows side by side.

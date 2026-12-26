@@ -8,7 +8,7 @@
         android:name="com.trydent.pixelfreeform.permission.ARRANGE_WINDOWS"
         android:protectionLevel="signature" />
     <uses-permission android:name="com.trydent.pixelfreeform.permission.ARRANGE_WINDOWS" />
-    <application android:label="Pixel Freeform Unlock" android:description="@string/description" android:hasCode="true">
+    <application android:icon="@mipmap/ic_launcher" android:label="Pixel Freeform Unlock" android:description="@string/description" android:hasCode="true">
         <service
             android:name=".TileWindowsService"
             android:exported="true"

@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="128" alt="Pixel Freeform Unlock icon">
+
 # Pixel Freeform Unlock
 
 A KernelSU / Magisk module with an LSPosed hook app that brings floating app
@@ -157,9 +159,9 @@ under the same license.
 `app/libxposed-api` is from [libxposed](https://github.com/libxposed/api), under
 the Apache License 2.0. It keeps its own license file.
 
-### Name
+### Name and icon
 
-The license covers the code, not the Pixel Freeform Unlock name or its module
+The license covers the code, not the Pixel Freeform Unlock name, icon or module
 ID. Use them only to refer to this module or in unmodified builds of it. If you
-publish a modified version, give it a different name and module ID so it isn't
+publish a modified version, give it a different name, icon and module ID so it isn't
 mistaken for this one.

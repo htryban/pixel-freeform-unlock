@@ -40,7 +40,7 @@ sign "$OUT/app.apk" "$OUT/module/PixelFreeform.apk"
 sed -n 's/.*android:versionCode="\([0-9]*\)".*/\1/p' app/AndroidManifest.xml > "$OUT/module/app.version"
 
 # 2. module zip
-cp -r module.prop customize.sh post-fs-data.sh service.sh action.sh settings.sh install_app.sh uninstall.sh META-INF "$OUT/module/"
+cp -r module.prop customize.sh post-fs-data.sh service.sh action.sh settings.sh install_app.sh uninstall.sh icon.png META-INF "$OUT/module/"
 rm -f "pixel-freeform-unlock-$VERSION.zip"
 (cd "$OUT/module" && zip -qr "../../pixel-freeform-unlock-$VERSION.zip" .)
 echo "Built pixel-freeform-unlock-$VERSION.zip"
